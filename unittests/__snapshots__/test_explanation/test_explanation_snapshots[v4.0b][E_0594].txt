@@ -55,9 +55,9 @@ Fragezeichen | ?
 Ausrufe-, Ausruf, Rufzeichen | !
 Apostroph, Hochkomma | ’
 Gedankenstrich, Bis-Strich | _
-Anführungszeichen | „  <> >< `´
-Schrägstrich, Backslash | / \
-Klammern | ( ) [ ]
+Anführungszeichen | „ <> >< `´
+Schrägstrich, Backslash | / \
+Klammern | ( ) [ ]
 Tabelle 3 Beispiele für Interpunktionszeichen:
 • [Namensprüfung]
 Der zu prüfende Name besteht bei natürlichen Personen aus dem Vor- und Nachnamen. Bei juristischen Personen aus dem Namen der Firma.
