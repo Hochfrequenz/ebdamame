@@ -1,9 +1,22 @@
 """Tests for the extraction of the explanation text around an EBD."""
 
 import pytest
+from syrupy.extensions.single_file import SingleFileSnapshotExtension, WriteMode
 
 from ebdamame import get_all_ebd_keys, get_ebd_explanation
-from unittests import EBD_V42
+from unittests import EBD_2025_04_04_V40B, EBD_V42
+
+
+class PlainTextSnapshotExtension(SingleFileSnapshotExtension):
+    """Stores each snapshot as a readable .txt file."""
+
+    _write_mode = WriteMode.TEXT
+    file_extension = "txt"
+
+
+@pytest.fixture
+def text_snapshot(snapshot):
+    return snapshot.use_extension(PlainTextSnapshotExtension)
 
 
 def test_e0594_contains_text_bullets_and_all_helper_tables():
@@ -62,3 +75,12 @@ def test_unknown_key_returns_none():
 def test_invalid_key_raises_value_error():
     with pytest.raises(ValueError):
         get_ebd_explanation(EBD_V42, "E_12")
+
+
+@pytest.mark.snapshot
+@pytest.mark.parametrize("path", [pytest.param(EBD_V42, id="v4.2"), pytest.param(EBD_2025_04_04_V40B, id="v4.0b")])
+def test_explanation_snapshots(path, subtests, text_snapshot):
+    for ebd_key in get_all_ebd_keys(path):
+        with subtests.test(ebd_key, key=ebd_key):
+            actual = get_ebd_explanation(path, ebd_key)
+            assert (actual if actual is not None else "<None>") == text_snapshot(name=ebd_key)

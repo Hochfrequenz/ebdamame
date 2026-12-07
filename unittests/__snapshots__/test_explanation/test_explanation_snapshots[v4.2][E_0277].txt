@@ -1,0 +1,22 @@
+Zur Prüfung aller Rechnungen, die ab dem 1. Oktober 2025, 00:00 Uhr beantwortet werden, ist das EBD „E_0277_erneut Rechnung einer Leistung des Preisblatts B des MSB prüfen“ zu nutzen. Die Prüfungen des EBD sind in Prüfungen auf Kopfebene, Positionsebene und Summenebene unterteilt. Prüfungen der Kopfebene beginnen mit Prüfschritt Nr. 1, die der Positionsebene mit Prüfschritt Nr. 300. Die Prüfungen der Summenebene beginnen mit Prüfschritt Nr. 500. Die Nummerierung der Prüfschritte beinhalten Sprünge, um ggf. weitere Prüfschritte zwischen zwei bestehenden Fragen einzuarbeiten, ohne die komplette Nummerierung des EBD überarbeiten zu müssen.
+Im Folgenden werden die Regeln der Prüfungen auf Kopf-, Positions- und Summenebene beschrieben:
+• Kopfebene:
+• Die Prüfschritte werden sequenziell durchlaufen.
+• Führt eine Prüfung zu einer Ablehnung, werden keine weiteren Prüfschritte mehr durchgeführt und ein Antwortcode wird als Ergebnis an den MSB übermittelt.
+• Wurden keine Fehler ermittelt, werden die Prüfungen der Positionsebene durchgeführt.
+• Positionsebene:
+• Die Prüfungen sind je Position durchzuführen, jede Position muss geprüft werden.
+• Führt eine Prüfung zu einer Ablehnung, werden auch die weiteren Prüfschritte für diese Position durchlaufen.
+• Der Prüfschritt 450 prüft, ob Fehler in den Positionen festgestellt wurden. Falls Ablehnungscodes vorhanden sind, werden alle Ablehnungscodes unter Angabe der entsprechenden Positionsnummer dem MSB als Ergebnis übermittelt und die Prüfung des EBD beendet.
+• Nach Prüfung aller Positionen wird in den Prüfschritt 500 auf der Summenebene gesprungen, wenn keine Fehler auf Positionsebene festgestellt wurden.
+• Summenebene:
+• Die steuersatzbezogenen Prüfungen sind für jeden in der Rechnung enthaltenen Steuersatz durchzuführen.
+• Führt eine Prüfung zu einer Ablehnung, werden auch die weiteren Prüfschritte für diesen Steuersatz durchgeführt.
+• Nach Durchlauf der Prüfungen aller Steuersätze wird die Prüfung mit den restlichen Prüfungen der Summenebene durchgeführt, unabhängig, ob im Rahmen der steuersatzbezogenen Prüfungen Fehler ermittelt wurden.
+• Alle weiteren Prüfschritte der Summenebene werden sequenziell durchlaufen.
+• Führt eine Prüfung zu einem Fehler, werden auch die weiteren Prüfschritte durchgeführt, eine Ausnahme bildet der Prüfschritt 500.
+• Alle Ablehnungen werden mit den entsprechenden Ablehnungscodes dem MSB als Ergebnis übermittelt.
+Legende zum EBD:
+Grau: Prüfung auf Kopfebene 
+Grün: Prüfung auf Positionsebene 
+Gelb: Prüfung auf Summenebene

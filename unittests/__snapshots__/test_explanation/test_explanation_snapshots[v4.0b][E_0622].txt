@@ -1,0 +1,1 @@
+Dieses EBD berücksichtigt auch die Vorgaben aus dem KWKG, welche aktuell in der BNetzA-Festlegung BK6-22-024 nicht berücksichtigt sind. Weiterhin sind die konventionellen Anlagen („Nicht-EEG-/- KWKG“-Marktlokation) in diesem EBD berücksichtigt worden.

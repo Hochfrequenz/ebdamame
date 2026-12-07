@@ -1,0 +1,1 @@
+Das nachfolgende Entscheidungsbaum-Diagramm wird sowohl für die Ausfallarbeitszeitreihe als auch für die Fahrplananteilzeitreihe durchlaufen und können daher für die beiden Zeitreihen zu unterschiedlichen Ergebnissen führen.
