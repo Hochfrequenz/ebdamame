@@ -1,0 +1,1 @@
+* Anhand der aktuellen Formatvorgaben können maximal 8 Antwortcodes übermittelt werden. Daher können ggf. nicht alle möglichen Antwortcodes in einem Geschäftsvorfall übermittelt werden.
