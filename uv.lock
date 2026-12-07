@@ -395,7 +395,7 @@ requires-dist = [
     { name = "more-itertools", specifier = ">=10.5.0" },
     { name = "pydantic", specifier = ">=2.0" },
     { name = "python-docx", specifier = ">=1.1.2" },
-    { name = "rebdhuhn", specifier = ">=0.22.0" },
+    { name = "rebdhuhn", specifier = ">=1.5.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1153,7 +1153,7 @@ wheels = [
 
 [[package]]
 name = "rebdhuhn"
-version = "1.2.2"
+version = "1.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "efoli" },
@@ -1163,9 +1163,9 @@ dependencies = [
     { name = "requests" },
     { name = "svgutils" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a3/45/d87f8161e731004bf1e8ecaa64d3f016ff54fb99c4ab4e7e1c2f89afc27d/rebdhuhn-1.2.2.tar.gz", hash = "sha256:c123836d94bcca0b073976ddf471be2d01c60a4b4316998e92c9f58db0d8ae1b", size = 158628, upload-time = "2026-10-26T22:27:45.022Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/b9/20a8f6b27afeff6884de05affbc7246bc03f5d91ec257271300facad951a/rebdhuhn-1.5.0.tar.gz", hash = "sha256:5aaa11ab48adb5dd535b80f6f6833bc16c1354eca1389af1eb96f3841c6274eb", size = 182783, upload-time = "2026-12-07T11:42:52.518Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/bb/e9ca7560ff45d209651487c640b812085f5588e0400738f069a0b53714f8/rebdhuhn-1.2.2-py3-none-any.whl", hash = "sha256:3265a1555e25e9778af6b9c4a6503f76a9e9fe0e45d68bed79619dc95c669a9d", size = 60298, upload-time = "2026-10-26T22:27:43.841Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/e0/b30c89cf73cf234626fa56240e3225fb02bdf991bada1b67bd9f3feb906a/rebdhuhn-1.5.0-py3-none-any.whl", hash = "sha256:9a6c1856ef616a790566f9070abfd417f8ff5598e6e4ef44659e3c23d21f8568", size = 70550, upload-time = "2026-12-07T11:42:51.433Z" },
 ]
 
 [[package]]
