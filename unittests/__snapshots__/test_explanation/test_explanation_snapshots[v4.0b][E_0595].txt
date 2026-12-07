@@ -1,0 +1,1 @@
+Dieses EBD berücksichtigt auch die Übernahme der Frist zur Änderung der Netzentgelte aufgrund netzorientierter Steuerungsmöglichkeit gemäß BDEW-Arbeitshilfe „Use-Case zum EnFG und zu §14a EnWG“.

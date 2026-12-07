@@ -24,6 +24,7 @@ from ._docx_utils import (
     table_is_first_ebd_table,
 )
 from .exceptions import EbdTableNotConvertibleError, StepNumberNotFoundError, TableNotFoundError
+from .explanation import get_ebd_explanation
 from .models import EbdChapterInformation, EbdNoTableSection
 
 __all__ = [
@@ -39,6 +40,7 @@ __all__ = [
     "get_document",
     "get_ebd_document_release_information",
     "get_ebd_docx_tables",
+    "get_ebd_explanation",
 ]
 
 _logger = logging.getLogger(__name__)

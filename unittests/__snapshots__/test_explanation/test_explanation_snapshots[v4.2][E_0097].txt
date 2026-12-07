@@ -1,0 +1,1 @@
+* Alle Prüfungen sind auszuführen. Wenn mindestens eine Prüfung ein negatives Ergebnis ergibt, wird in der Korrekturliste ein Eintrag mit der genannten Ablehnung erstellt und mit allen abweichenden bilanzierungsrelevanten Stammdaten der jeweiligen Marktlokation gefüllt.

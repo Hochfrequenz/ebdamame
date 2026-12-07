@@ -1,0 +1,1 @@
+* Hinweis: An dieser Stelle ist die OBIS-Kennzahl aus dem DE7140 des PIA-Segments zu verwenden und nicht die OBIS-Kennzahl, die in der UTILMD in der SG10 „Bezeichnung des Zählwerks auf dem Gerät“ übermittelt wird.
