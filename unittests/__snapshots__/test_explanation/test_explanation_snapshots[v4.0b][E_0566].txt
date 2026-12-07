@@ -17,6 +17,6 @@ Im Folgenden werden die Regeln der Prüfungen auf Kopf-, Positions- und Summeneb
 • Führt eine Prüfung zu einem Fehler, werden auch die weiteren Prüfschritte durchgeführt, eine Ausnahme bildet der Prüfschritt 501.
 • Alle Ablehnungen werden mit den entsprechenden Ablehnungscodes dem MSB als Ergebnis übermittelt.
 Legende zum EBD:
-Grau: Prüfung auf Kopfebene 
-Grün: Prüfung auf Positionsebene 
+Grau: Prüfung auf Kopfebene
+Grün: Prüfung auf Positionsebene
 Gelb: Prüfung auf Summenebene
