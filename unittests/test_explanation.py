@@ -6,7 +6,7 @@ import pytest
 from syrupy.extensions.single_file import SingleFileSnapshotExtension, WriteMode
 
 from ebdamame import get_all_ebd_keys, get_ebd_explanation
-from ebdamame.explanation import _table_to_lines
+from ebdamame.explanation import _normalize, _table_to_lines
 from unittests import EBD_2025_04_04_V40B, EBD_V42
 
 
@@ -102,3 +102,19 @@ def test_table_to_lines_skips_rows_raising_index_error():
 
     table = SimpleNamespace(rows=[_BrokenRow(), SimpleNamespace(cells=[_Cell("A"), _Cell("B")])])
     assert _table_to_lines(table) == ["A | B"]  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        pytest.param("Grau: Prüfung auf Kopfebene ", "Grau: Prüfung auf Kopfebene", id="trailing space"),
+        pytest.param("a b c d", "a b c d", id="unicode spaces become plain spaces"),
+        pytest.param("a  b   c", "a b c", id="runs of spaces collapse"),
+        pytest.param("Prüfung", "Prüfung", id="NFC composes umlauts"),
+        pytest.param("ą č Ł Ç „x“ – € ≤", "ą č Ł Ç „x“ – € ≤", id="content characters are kept"),
+        pytest.param("ge-nannten u-förmig", "ge-nannten u-förmig", id="hyphens are kept"),
+        pytest.param("a\nb", "a\nb", id="line breaks are kept"),
+    ],
+)
+def test_normalize(raw: str, expected: str) -> None:
+    assert _normalize(raw) == expected

@@ -6,10 +6,15 @@ the document (real ones as well as manual line-break hyphens like "Prozessbeschr
 joined or repaired, because domain terms are often not in a German dictionary and any heuristic would be wrong.
 
 Lists: nested list levels and list numbering are not preserved; every list paragraph simply gets a "• " prefix.
+
+Normalization: the text is Unicode NFC-normalized, special spaces (no-break, thin, en, …) become plain spaces, runs of
+spaces collapse and trailing spaces are removed. Everything else (diacritics, typographic quotes and dashes, symbols,
+hyphens) is kept, because it is content (e.g. the diacritics examples in E_0594).
 """
 
 import gc
 import re
+import unicodedata
 from pathlib import Path
 
 from docx.table import Table
@@ -25,6 +30,13 @@ from ._docx_utils import (
 _HEADING_STYLE_IDS = frozenset({"berschrift1", "berschrift2", "berschrift3", "berschrift4"})
 _BULLET_STYLE_IDS = frozenset({"Listenabsatz", "Aufzhlungszeichen"})
 _CODE_LIST_PATTERN = re.compile(r"^(S|G|GS)_\d")
+_SPACES_PATTERN = re.compile(r"[^\S\n]+")  # any whitespace except line breaks
+
+
+def _normalize(text: str) -> str:
+    """NFC, special spaces -> one plain space, no trailing spaces per line; nothing else is touched."""
+    text = unicodedata.normalize("NFC", text)
+    return "\n".join(_SPACES_PATTERN.sub(" ", line).rstrip() for line in text.split("\n"))
 
 
 def _style_id(paragraph: Paragraph) -> str | None:
@@ -93,7 +105,7 @@ def get_ebd_explanation(docx_file_path: Path, ebd_key: str) -> str | None:
         raise ValueError(f"The ebd_key '{ebd_key}' does not match {EBD_KEY_PATTERN.pattern}")
     try:
         lines = _collect_lines(docx_file_path, ebd_key)
-        return "\n".join(lines) if lines else None
+        return _normalize("\n".join(lines)) if lines else None
     finally:
         # python-docx documents are reference cycles whose lxml trees live in C memory; without an explicit collect
         # parsed documents pile up (~6 GB after 80 EBDs vs. ~0.8 GB flat), on every Python version.
