@@ -4,11 +4,12 @@ Extracts the free text ("explanation") around an EBD from an EBD .docx file as p
 Hyphenation: the text is taken verbatim from python-docx (`paragraph.text` / `cell.text`). Hyphens that are typed in
 the document (real ones as well as manual line-break hyphens like "Prozessbeschrei-bungen") are kept; nothing is
 joined or repaired, because domain terms are often not in a German dictionary and any heuristic would be wrong.
+
+Lists: nested list levels and list numbering are not preserved; every list paragraph simply gets a "• " prefix.
 """
 
 import gc
 import re
-import sys
 from pathlib import Path
 
 from docx.table import Table
@@ -20,8 +21,6 @@ from ._docx_utils import (
     table_is_an_ebd_table,
     table_is_first_ebd_table,
 )
-
-_is_manually_triggered_garbage_collection_required = sys.version_info[0:2] == (3, 14)  # see __init__.py
 
 _HEADING_STYLE_IDS = frozenset({"berschrift1", "berschrift2", "berschrift3", "berschrift4"})
 _BULLET_STYLE_IDS = frozenset({"Listenabsatz", "Aufzhlungszeichen"})
@@ -42,7 +41,11 @@ def _table_to_lines(table: Table) -> list[str]:
     for row in table.rows:
         texts: list[str] = []
         previous_tc = None
-        for cell in row.cells:
+        try:
+            cells = list(row.cells)
+        except IndexError:  # python-docx internals on some malformed rows; skip the row, keep the rest
+            continue
+        for cell in cells:
             if cell._tc is previous_tc:
                 continue  # merged cell, python-docx repeats it
             previous_tc = cell._tc
@@ -92,5 +95,6 @@ def get_ebd_explanation(docx_file_path: Path, ebd_key: str) -> str | None:
         lines = _collect_lines(docx_file_path, ebd_key)
         return "\n".join(lines) if lines else None
     finally:
-        if _is_manually_triggered_garbage_collection_required:
-            gc.collect()
+        # python-docx documents are reference cycles whose lxml trees live in C memory; without an explicit collect
+        # parsed documents pile up (~6 GB after 80 EBDs vs. ~0.8 GB flat), on every Python version.
+        gc.collect()

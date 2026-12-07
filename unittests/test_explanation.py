@@ -1,9 +1,12 @@
 """Tests for the extraction of the explanation text around an EBD."""
 
+from types import SimpleNamespace
+
 import pytest
 from syrupy.extensions.single_file import SingleFileSnapshotExtension, WriteMode
 
 from ebdamame import get_all_ebd_keys, get_ebd_explanation
+from ebdamame.explanation import _table_to_lines
 from unittests import EBD_2025_04_04_V40B, EBD_V42
 
 
@@ -84,3 +87,18 @@ def test_explanation_snapshots(path, subtests, text_snapshot):
         with subtests.test(ebd_key, key=ebd_key):
             actual = get_ebd_explanation(path, ebd_key)
             assert (actual if actual is not None else "<None>") == text_snapshot(name=ebd_key)
+
+
+def test_table_to_lines_skips_rows_raising_index_error():
+    class _BrokenRow:
+        @property
+        def cells(self):
+            raise IndexError
+
+    class _Cell:
+        def __init__(self, text):
+            self._tc = object()
+            self.text = text
+
+    table = SimpleNamespace(rows=[_BrokenRow(), SimpleNamespace(cells=[_Cell("A"), _Cell("B")])])
+    assert _table_to_lines(table) == ["A | B"]  # type: ignore[arg-type]
